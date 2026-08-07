@@ -1,4 +1,5 @@
 lockfile: false
+minimumReleaseAge: 0
 shamefullyHoist: true
 verifyDepsBeforeRun: false
 dangerouslyAllowAllBuilds: true
