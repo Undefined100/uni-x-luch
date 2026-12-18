@@ -11,7 +11,7 @@
     "dist"
   ],
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "http://172.18.159.4:8081/repository/npm-saas/"
   },
   "scripts": {
     "fix": "npm run lint -- --fix",
