@@ -165,7 +165,6 @@ let api = {
         { method: (options.method || 'GET').toUpperCase() }
       )
 
-      /* eslint-disable */
       options.formData && (options.formData = filterFormData(options.formData))
       const { custom, ...otherConfig } = options
       options.custom = otherConfig
