@@ -143,6 +143,14 @@ let api = {
           : Promise.reject(err)
     )
 
+    // 过滤formData中值为undefined的字段，避免uploadFile报错
+    const filterFormData = data => {
+      const filtered = {}
+      Object.keys(data || {}).forEach(key => {
+        !([undefined, null].includes(data[key])) && (filtered[key] = data[key])
+      })
+      return filtered
+    }
     // 发送请求
     const ajax = options => {
       options = Object.assign(
@@ -158,11 +166,10 @@ let api = {
       )
 
       /* eslint-disable */
+      options.formData && (options.formData = filterFormData(options.formData))
       const { custom, ...otherConfig } = options
       options.custom = otherConfig
-      return new Promise((resolve, reject) => {
-        http.middleware(options).then(resolve).catch(reject)
-      })
+      return http.middleware(options)
     }
     // 并发请求
     const batchAjax = requestArray =>
